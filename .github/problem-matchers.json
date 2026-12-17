@@ -1,0 +1,43 @@
+{
+    "problemMatcher": [
+        {
+            "owner": "gcc",
+            "pattern": [
+                {
+                    "regexp": "^(.+?):(\\d+):(\\d+):\\s+(?:fatal )?(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            ]
+        },
+        {
+            "owner": "ubsan",
+            "severity": "error",
+            "pattern": [
+                {
+                    "regexp": "^(.+?):(\\d+):(\\d+):\\s+runtime error:\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "message": 4
+                }
+            ]
+        },
+        {
+            "owner": "unity",
+            "severity": "error",
+            "pattern": [
+                {
+                    "regexp": "^(.+?):(\\d+):(\\w+):(?:\\u001b\\[\\d+m)?FAIL(?:\\u001b\\[\\d+m)?:\\s*(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "code": 3,
+                    "message": 4
+                }
+            ]
+        }
+    ]
+}

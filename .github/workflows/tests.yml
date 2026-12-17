@@ -1,0 +1,58 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch supersedes a run still in progress.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The shared helpers and the template every new day is copied from.
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Annotate compiler, sanitizer and test failures
+        run: echo "::add-matcher::.github/problem-matchers.json"
+      - name: Unit tests (ASan + UBSan, warnings are errors)
+        run: make test-common test-template CFLAGS=-Werror
+      - name: Release build
+        run: make BUILD=release build-common build-template CFLAGS=-Werror
+
+  # List the dayNN/ directories so each one gets its own job below.
+  days:
+    name: find days
+    runs-on: ubuntu-latest
+    outputs:
+      days: ${{ steps.list.outputs.days }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: echo "days=$(ls -d day[0-9][0-9] 2>/dev/null | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  # One job per day, so the run shows at a glance which days pass.
+  test:
+    name: ${{ matrix.day }}
+    needs: days
+    if: needs.days.outputs.days != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        day: ${{ fromJSON(needs.days.outputs.days) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Annotate compiler, sanitizer and test failures
+        run: echo "::add-matcher::.github/problem-matchers.json"
+      - name: Unit tests (ASan + UBSan, warnings are errors)
+        env:
+          DAY: ${{ matrix.day }}
+        run: make test DAY="$DAY" CFLAGS=-Werror
