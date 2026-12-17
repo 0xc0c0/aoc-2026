@@ -1,5 +1,7 @@
 # Advent of Code 2026
 
+[![tests](https://github.com/0xc0c0/aoc-2026/actions/workflows/tests.yml/badge.svg)](https://github.com/0xc0c0/aoc-2026/actions/workflows/tests.yml)
+
 My [Advent of Code 2026](https://adventofcode.com/2026) solutions, in C, with
 unit tests for each day.
 
@@ -61,3 +63,10 @@ no sanitizers.
 `.vscode/` has tasks and debugger configurations that act on the day whose file
 is open: **Run Test Task** runs its tests, **Run Build Task** builds it, and
 F5 debugs either the tests or the solution under gdb.
+
+## CI
+
+GitHub Actions runs the tests on every push to `main` and on pull requests.
+Each day is its own job, so a run shows which days pass, and a failed
+assertion, compiler warning or sanitizer report is annotated on the offending
+line. CI compiles with `-Werror`; local builds only warn.

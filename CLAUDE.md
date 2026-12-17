@@ -21,6 +21,8 @@ asked otherwise:
 - `make run DAY=n` - run against `dayNN/input.txt`
 - `make new DAY=n` - create a day from `template/`
 - `BUILD=release` for `-O2` without sanitizers; `V=1` for full compiler commands
+- CI (`.github/workflows/tests.yml`) runs each day as its own job with
+  `CFLAGS=-Werror`; reproduce locally with `make test DAY=n CFLAGS=-Werror`
 
 ## Conventions
 
