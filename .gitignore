@@ -1,0 +1,8 @@
+# build output
+build/
+
+# Personal puzzle inputs: Advent of Code asks that these not be shared publicly.
+input.txt
+
+.DS_Store
+*.log

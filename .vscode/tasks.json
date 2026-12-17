@@ -1,0 +1,39 @@
+{
+    // "Current day" tasks act on the day whose file is open in the editor.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "test: current day",
+            "type": "shell",
+            "command": "make test DAY=${relativeFileDirname}",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "test: all days",
+            "type": "shell",
+            "command": "make -k test",
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "run: current day",
+            "type": "shell",
+            "command": "make run DAY=${relativeFileDirname}",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "run: current day (release)",
+            "type": "shell",
+            "command": "make run BUILD=release DAY=${relativeFileDirname}",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "build: current day",
+            "type": "shell",
+            "command": "make DAY=${relativeFileDirname}",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}

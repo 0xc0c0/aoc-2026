@@ -1,0 +1,29 @@
+{
+    // Both configurations debug the day whose file is open in the editor.
+    // Leak detection is off under the debugger because LeakSanitizer cannot
+    // run while gdb is attached; `make test` still checks for leaks.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug tests (current day)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/${relativeFileDirname}/test_solution",
+            "cwd": "${workspaceFolder}",
+            "environment": [{ "name": "ASAN_OPTIONS", "value": "detect_leaks=0" }],
+            "MIMode": "gdb",
+            "preLaunchTask": "build: current day"
+        },
+        {
+            "name": "Debug solution (current day)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/${relativeFileDirname}/solution",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "environment": [{ "name": "ASAN_OPTIONS", "value": "detect_leaks=0" }],
+            "MIMode": "gdb",
+            "preLaunchTask": "build: current day"
+        }
+    ]
+}
